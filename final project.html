@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Make Payment - C2C Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="st.css">
+</head>
+<body>
+  <div class="header">
+    <img src="https://kgetechnologies.github.io/c2cCdn/assets/media/logos/secure.c2c.education/logo.png" alt="C2C Logo" style="height: 35px; margin-right: 10px;">
+    <strong style="font-size: 1.25rem; letter-spacing: 1px; font-family: cursive;">C2C EDUCATION</strong>
+    <a href="#">Contact C2C Venture Pvt Ltd Now</a>
+  </div>
+  <div class="container">
+    <div class="sidebar">
+      <div class="step active">
+        <div class="step-number">1</div>
+        <div>
+          <strong>Vendor Details</strong><br/>
+          <small>Whom you are going to Pay</small>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div>
+          <strong>Personal Details</strong><br/>
+          <small>My Details</small>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div>
+          <strong>Terms & Conditions</strong><br/>
+          <small>Review and Pay</small>
+        </div>
+      </div>
+      <img src="https://picsum.photos/seed/c2cedu/300/200.jpg" alt="C2C Education Illustration" style="margin-top:30px; width:100%; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); transition: transform 0.3s ease;">
+    </div>
+    <div class="main-content" id="step-content">
+      <!-- Step 1 - Vendor Details -->
+      <div id="step-1">
+        <h2>Make Payment</h2>
+        <p style="color: #5c2a47; font-size: 1rem;">Kindly verify the vendor details below before proceeding with payment.</p>
+        <div class="info">
+          <label>Vendor Name:</label>
+          <span>C2C Venture Pvt Ltd</span>
+          <label>State:</label>
+          <span>Tamil Nadu</span>
+        </div>
+        <div class="next-button-container" style="margin-top: 20px; overflow: hidden;">
+          <button class="next-button" onclick="goToStep(2)">Next Step →</button>
+        </div>
+      </div>
+      <!-- Step 2 - Personal Details -->
+      <div id="step-2" style="display:none;">
+        <h2>Personal Details</h2>
+        <div class="note-text">Below details will be shared with the Vendor</div>
+        <form id="personal-details-form">
+          <div class="form-group">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" name="first-name" placeholder="Enter your first name" required />
+          </div>
+          <div class="form-group">
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" name="last-name" placeholder="Enter your last name" required />
+          </div>
+          <div class="form-group">
+            <label for="mobile-number">Mobile Number</label>
+            <input type="tel" id="mobile-number" name="mobile-number" placeholder="Enter your mobile number" required />
+          </div>
+          <div class="form-group">
+            <label for="email-address">Email Address</label>
+            <input type="email" id="email-address" name="email-address" placeholder="Enter your email address" required />
+          </div>
+          <div class="form-group">
+            <label for="-to-vendor">Note to Vendor</label>
+            <textarea id="note-to-vendor" name="note-to-vendor" rows="3" placeholder="Add a note for the vendor (optional)"></textarea>
+          </div>
+        </form>
+        <div style="overflow: hidden;">
+          <button class="prev-button" onclick="goToStep(1)">← Previous</button>
+          <button class="next-button" onclick="goToStep(3)">Next Step →</button>
+        </div>
+      </div>
+      <!-- Step 3 - Terms & Conditions -->
+      <div id="step-3" style="display:none;">
+        <h2>Terms & Conditions</h2>
+        <p>Please review the terms and conditions before making payment.</p>
+        <button class="button-view" onclick="openTerms()" style="background:#9333ea; color:#fff; padding:10px 15px; border:none; border-radius:6px; cursor:pointer; margin-bottom:20px;">
+          Click to View Terms and Conditions
+        </button>
+        <div class="form-group" style="margin-bottom: 15px;">
+          <label for="amount" style="font-weight:600;">Amount</label>
+          <input type="text" id="amount" placeholder="0" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #d6bcfa; font-size: 1rem;" />
+        </div>
+        <div style="display: flex; align-items: flex-start; margin-top: 10px;">
+          <input type="checkbox" id="terms-checkbox" style="margin-right: 10px; margin-top: 5px;" />
+          <label for="terms-checkbox" style="font-size: 14px; line-height: 1.4;">
+            I have carefully read the said terms and conditions, understood and hereby agree &amp; accept the same. I also confirm the details of payment requested by the Vendor and agree to pay for the said purchases.
+          </label>
+        </div>
+        <div id="error-message" style="color: red; font-size: 14px; margin-top: 10px; display:none;">
+          You need to agree to the Terms & Conditions.
+        </div>
+        <div style="overflow: hidden; margin-top: 20px;">
+          <button class="prev-button" onclick="goToStep(2)">← Previous</button>
+          <button class="next-button" onclick="submitPayment()">Submit Payment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div>© 2023 C2C Education</div>
+    <div class="nav-links">
+      <a href="https://c2c.technology/">Home</a>
+      <a href="https://c2c.technology/privacy">Privacy</a>
+      <a href="https://c2c.technology/terms">Terms</a>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
